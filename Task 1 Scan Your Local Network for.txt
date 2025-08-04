@@ -1,0 +1,71 @@
+Task 1: Scan Your Local Network for Open Ports
+
+1.	Find All Open ports In My Local Network
+
+Step 1:  Open the Terminal type *ifconfig copy
+        The IP Address 192.168.1.7 
+Step 2:  Nmap (Network Mapper) Tool Overview
+            *    Host discovery
+            *    Port scanning
+            *    Service/version detection
+            *   OS fingerprinting
+
+      
+Step 3: Run the Nmap Command 
+sudo nmap -sS  192.168.1.7/24
+    
+Analysis:
+
+PORT	STATE	SERVICES
+53	OPEN	DOMAIN
+80      OPEN	HTTP
+
+
+•	I Found the HTTP 80 & DOMAIN 53 Open Ports using Network Scanning  Nmap Tool 
+
+•	The state of open the Port is 80 service is Http
+
+•	The state of open the port is 53 service is Domain
+
+IMPACT & SECURITY RISK
+
+•	1. Port 53 - DNS (Domain Name System)
+
+•	2. Port 80 (HTTP - Web Server)
+
+•	Open Port Analysis & Security Risks
+
+1.	Port 53 - DNS (Domain Name System)
+
+ Risk Summary: 
+
+Port 53 is used for DNS, which translates domain names   like (Facebook.com) into IP addresses. While it's essential for network operations, if exposed or misconfigured, it can become a major security risk.
+
+Security Risks:
+
+•	DNS Amplification Attacks: If it's an open resolver, attackers can use it in large-scale DDoS attacks.
+•	Cache Poisoning / Spoofing: Attackers may send fake DNS responses, redirecting users to malicious sites.
+
+Impact:
+
+•	Local users might get redirected to fake/malicious sites.
+•	Your DNS server could be used in a DDoS attack against others.
+•	Malware may hide its traffic through DNS tunneling, bypassing network security.
+
+
+2.	Port 80 - HTTP (Hypertext Transfer Protocol)
+
+       Risk Summary:
+
+•	Port 80 is used to serve web pages over an unencrypted connection. If not secured, attackers can easily bypass it.
+
+  Security Risks:
+
+•	Unencrypted Traffic: Data (including passwords) sent over HTTP can be sniffed by attackers.
+•	Web Application Vulnerabilities: If a web server is running (like Apache or Nginx), it may have vulnerable scripts (e.g., XSS, SQL Injection
+
+Impact:
+•	Sensitive data leakage via unencrypted traffic.
+•	Server compromise if vulnerable web apps or outdated software are present.
+•	Attackers may use it as an entry point to pivot deeper into the network.
+
